@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>🔍 View Book by ID</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Dark/Light Mode Toggle -->
+  <div class="mode-toggle" onclick="toggleMode()" title="Toggle Dark/Light Mode">📘</div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/addbook.html">➕ Add</a>
+    <a href="/update.html">✏️ Update</a>
+    <a href="/delete.html">🗑️ Delete</a>
+    <a href="/viewall.html">📚 View All</a>
+    <a href="/viewbyid.html">🔍 View by ID</a>
+  </nav>
+
+  <!-- Title -->
+  <h1>🔎 Find Book by ID</h1>
+
+  <!-- Input -->
+  <div class="input-group">
+    <input type="number" id="search-id" placeholder="Enter Book ID" required />
+    <button onclick="findBook()">Search</button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="card-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/viewbyid.js"></script>
+  <script src="/js/particles.min.js"></script>
+  <script>
+    particlesJS.load('particles-js', '/js/particles-config.json');
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+  </script>
+</body>
+</html>

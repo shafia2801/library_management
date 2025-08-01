@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library System Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #001F3F, #000814);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+      animation: pageEntry 1s ease-out forwards;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    @keyframes pageEntry {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* === Background Particle-Like Effect === */
+    body::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #0077b6 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.06;
+      animation: moveGrid 40s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes moveGrid {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    /* === Glowing, Glitchy Title === */
+    .glitch-title {
+      font-size: 2.8rem;
+      color: #00f5d4;
+      text-shadow:
+        0 0 5px #00f5d4,
+        0 0 10px #00f5d4,
+        0 0 20px #00f5d4,
+        2px 2px 3px #003566;
+      position: relative;
+      margin-bottom: 40px;
+      animation: flicker 1.5s infinite alternate;
+      z-index: 2;
+    }
+	h1{
+		margin:0px;
+	}
+
+    @keyframes flicker {
+      0% { opacity: 1; text-shadow: 0 0 5px #00f5d4; }
+      50% { opacity: 0.8; text-shadow: 0 0 10px #00f5d4; }
+      100% { opacity: 1; text-shadow: 0 0 20px #00f5d4; }
+    }
+
+    /* === Radial Menu Container === */
+    .radial-menu {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      animation: rotate 40s linear infinite;
+      z-index: 2;
+      transition: 0.5s ease-in-out;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .radial-menu.hide {
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .core {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px; height: 90px;
+      background: rgba(0, 245, 212, 0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: #00f5d4;
+      border: 2px solid #00f5d4;
+      box-shadow: 0 0 20px #00f5d4, 0 0 40px #00f5d4;
+      transition: 0.5s ease;
+      cursor: pointer;
+    }
+
+    .core:hover {
+      transform: translate(-50%, -50%) scale(1.1) rotate(10deg);
+    }
+
+    .orbit a {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(0, 98, 204, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      font-size: 22px;
+      transform-origin: center;
+      transition: transform 0.4s ease, background-color 0.3s;
+      box-shadow: 0 0 15px #0077b6;
+    }
+
+    .orbit a:hover {
+      transform: scale(1.2) translate(110px);
+      background-color: #00f5d4;
+      color: #001F3F;
+    }
+
+    .orbit a:nth-child(1) { transform: rotate(0deg) translate(120px) rotate(0deg); }
+    .orbit a:nth-child(2) { transform: rotate(72deg) translate(120px) rotate(-72deg); }
+    .orbit a:nth-child(3) { transform: rotate(144deg) translate(120px) rotate(-144deg); }
+    .orbit a:nth-child(4) { transform: rotate(216deg) translate(120px) rotate(-216deg); }
+    .orbit a:nth-child(5) { transform: rotate(288deg) translate(120px) rotate(-288deg); }
+
+    .orbit a::after {
+      content: attr(title);
+      position: absolute;
+      bottom: -28px;
+      font-size: 12px;
+      color: #00f5d4;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .orbit a:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="glitch-title">Library Management System</h1>
+
+  <div class="radial-menu" id="radialMenu">
+    <div class="core" onclick="toggleMenu()">📘</div>
+    <div class="orbit">
+      <a href="/addbook.html" title="Add Book">➕</a>
+      <a href="/update.html" title="Update Book">✏️</a>
+      <a href="/delete.html" title="Delete Book">🗑️</a>
+      <a href="/viewall.html" title="View All">📚</a>
+      <a href="/viewbyid.html" title="Search Book">🔍</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("radialMenu");
+      menu.classList.toggle("hide");
+    }
+  </script>
+
+</body>
+</html>

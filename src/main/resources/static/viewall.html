@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View All Books</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .book-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .book-card {
+      min-width: 220px;
+      background: var(--box-color);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .book-card:hover {
+      transform: scale(1.05);
+    }
+
+    .book-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      height: 180px;
+      object-fit: cover;
+      background-color: #001d3d;
+    }
+
+    .book-card h3, .book-card p {
+      margin: 6px 0;
+    }
+
+    .no-books {
+      color: red;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+	<div id="particles-js"></div>
+  <nav class="navbar">
+    <a href="/addbook.html">➕ Add</a>
+    <a href="/update.html">✏️ Update</a>
+    <a href="/delete.html">🗑️ Delete</a>
+    <a href="/viewall.html">📚 View All</a>
+    <a href="/viewbyid.html">🔍 View by ID</a>
+  </nav>
+
+  <div class="mode-toggle" onclick="toggleMode()">📘</div>
+  <h1>📖 Library Book List</h1>
+
+  <div class="controls">
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+    </select>
+
+    <label>
+      <input type="checkbox" id="availabilityToggle" />
+      Show Only Available
+    </label>
+
+    <select id="sortBy">
+      <option value="">Sort By</option>
+      <option value="title">Title</option>
+      <option value="author">Author</option>
+      <option value="available">Availability</option>
+    </select>
+  </div>
+
+  <div class="book-container" id="book-container"></div>
+  <p class="no-books" id="no-books" style="display:none;">No books found</p>
+
+  <div id="particles-js"></div>
+
+  <script src="/js/particles.min.js"></script>
+  <script>
+    particlesJS.load('particles-js', '/js/particles-config.json');
+
+    function toggleMode() {
+      document.body.classList.toggle("light");
+    }
+  </script>
+
+  <script>
+    const apiUrl = "http://localhost:8080/api/book";
+    let allBooks = [];
+
+    async function loadBooks() {
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+
+        const books = await res.json();
+        allBooks = books;
+        populateFilters();
+        renderBooks();
+      } catch (error) {
+        console.error("Failed to load books:", error);
+        document.getElementById("no-books").textContent = "Failed to load books.";
+        document.getElementById("no-books").style.display = "block";
+      }
+    }
+
+    function populateFilters() {
+      const categorySet = new Set(allBooks.map(b => b.category));
+      const categoryFilter = document.getElementById("categoryFilter");
+      categorySet.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        categoryFilter.appendChild(opt);
+      });
+    }
+
+    function renderBooks() {
+      const container = document.getElementById("book-container");
+      container.innerHTML = "";
+      const noBooks = document.getElementById("no-books");
+      
+      let filtered = [...allBooks];
+
+      const category = document.getElementById("categoryFilter").value;
+      const availableOnly = document.getElementById("availabilityToggle").checked;
+      const sortBy = document.getElementById("sortBy").value;
+
+      if (category) filtered = filtered.filter(b => b.category === category);
+      if (availableOnly) filtered = filtered.filter(b => b.available);
+
+      if (sortBy) {
+        filtered.sort((a, b) => {
+          if (sortBy === "available") return b.available - a.available;
+          return a[sortBy].localeCompare(b[sortBy]);
+        });
+      }
+
+      if (filtered.length === 0) {
+        noBooks.style.display = "block";
+        return;
+      }
+
+      noBooks.style.display = "none";
+      filtered.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        card.innerHTML = `
+          <img src="${b.coverImageUrl}" alt="Cover"/>
+          <h3>#${b.id} - ${b.title}</h3>
+          <p>✍️ ${b.author}</p>
+          <p>📚 ${b.category}</p>
+          <p>${b.available ? "✅ Available" : "❌ Not Available"}</p>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadBooks();
+      document.getElementById("categoryFilter").addEventListener("change", renderBooks);
+      document.getElementById("availabilityToggle").addEventListener("change", renderBooks);
+      document.getElementById("sortBy").addEventListener("change", renderBooks);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Delete Book</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+	<!-- Particles Background -->
+	  <div id="particles-js"></div>
+  <!-- Dark/Light Toggle -->
+  <div class="mode-toggle" onclick="toggleMode()">📘</div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/addbook.html">➕ Add</a>
+    <a href="/update.html">✏️ Update</a>
+    <a href="/delete.html">🗑️ Delete</a>
+    <a href="/viewall.html">📚 View All</a>
+    <a href="/viewbyid.html">🔍 View by ID</a>
+  </nav>
+
+  <h1>Delete Book by ID</h1>
+
+  <div class="input-group">
+    <input type="number" id="delete-id" placeholder="Enter Book ID" required />
+    <button onclick="deleteBook()">Delete</button>
+  </div>
+
+  <script src="/js/delete.js"></script>
+  <script src="/js/particles.min.js"></script>
+   <script>
+     // Load particle config from external file
+     particlesJS.load('particles-js', '/js/particles-config.json');
+
+  
+    function toggleMode() {
+      document.body.classList.toggle("light");
+    }
+  </script>
+</body>
+</html>
